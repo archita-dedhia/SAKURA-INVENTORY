@@ -1,0 +1,77 @@
+DROP DATABASE IF EXISTS sakura_inventory;
+CREATE DATABASE sakura_inventory;
+USE sakura_inventory;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    password_hash VARCHAR(255),
+    role VARCHAR(20) DEFAULT 'admin',
+    business_name VARCHAR(100)
+);
+
+INSERT INTO users (name, email, password_hash, business_name)
+VALUES
+('Kiran', 'kiran@electronics.com', 'Kiran@123', 'Kiran Electronics'),
+('Vaishali', 'vaishali@kitchen.com', 'Vaish@987', 'Vaishali’s Kitchen'),
+('Harshita', 'harshita@crochet.com', 'Harshi#555', 'Harshita Crochet');
+
+CREATE TABLE IF NOT EXISTS activity_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    business_name VARCHAR(100),
+    action VARCHAR(255),
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create tables for Kiran Electronics
+CREATE TABLE IF NOT EXISTS kiran_electronics_categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS kiran_electronics_products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    quantity INT DEFAULT 0,
+    price DECIMAL(10,2) DEFAULT 0.00,
+    category_id INT,
+    FOREIGN KEY (category_id) REFERENCES kiran_electronics_categories(id)
+);
+
+-- Create tables for Vaishali's Kitchen
+CREATE TABLE IF NOT EXISTS vaishali_s_kitchen_categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS vaishali_s_kitchen_products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    quantity INT DEFAULT 0,
+    price DECIMAL(10,2) DEFAULT 0.00,
+    category_id INT,
+    FOREIGN KEY (category_id) REFERENCES vaishali_s_kitchen_categories(id)
+);
+
+-- Create tables for Harshita Crochet
+CREATE TABLE IF NOT EXISTS harshita_crochet_categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS harshita_crochet_products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    quantity INT DEFAULT 0,
+    price DECIMAL(10,2) DEFAULT 0.00,
+    category_id INT,
+    FOREIGN KEY (category_id) REFERENCES harshita_crochet_categories(id)
+);
+
