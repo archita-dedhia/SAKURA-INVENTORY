@@ -180,4 +180,4 @@ WHERE p.business_name = 'Your Business';
   - Password hashing
   - Input validation
   - XSS protection
-  - CSRF tokens
+  - CSRF tokens"# SAKURA-INVENTORY" 
